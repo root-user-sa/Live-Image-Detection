@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Face Recognition Result</title>
+</head>
+<body>
+
+    <h1>Face Recognition Result</h1>
+    <h2>{{result}}</h2>
+    <h2>{{r}}</h2>
+
+    {% if result.status == 'success' %}
+        <p><b>Name:</b> {{ result.person.name }}</p>
+        <p><b>Age:</b> {{ result.person.age }}</p>
+        <p><b>Contact:</b> {{ result.person.contact }}</p>
+    {% else %}
+        <p>{{ result.message }}</p>
+    {% endif %}
+
+    <a href="{{ url_for('home') }}">Back to Home</a>
+</body>
+</html>

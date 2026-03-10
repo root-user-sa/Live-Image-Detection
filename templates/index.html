@@ -1,0 +1,99 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>registration in AM market</title>
+    <script src="node.js"></script>
+    <style>
+        *{
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(to right, #83a4d4, #b6fbff);
+        }
+      
+        .form-page {
+            background-color: whitesmoke;
+           display: flex; 
+           flex-direction: column;
+           align-items: center;
+           justify-content: center;
+           margin-top: 200px;
+           width: 350px;
+           height: 380px;
+           margin-left: 550px;
+           border-radius: 10px;
+           box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.1);
+
+        }
+        .box {
+            margin-top: 10px;
+        }
+        .box input {
+            width: 310px;
+            height: 27px;
+            height: 30px;
+            border-radius: 9px;
+            border: 1px solid #ccc;
+            padding: 20px 15px;
+            font-weight: 600;
+            color: black;
+            
+        }
+        .box input:focus, 
+        input:hover {
+               border: 1px solid rgba(86, 186, 228, 0.852);
+            }
+        label {
+            display: block;
+            font-size: larger;
+            margin-bottom: 10px;
+        }
+        .btn input {
+             width: 280px;
+            height: 40px;
+            border-radius: 9px;
+            border: 2px solid rgb(55, 180, 239);
+            background-color: #5b9bd5;
+            margin-top: 30px;
+            color: whitesmoke;
+            font-size: 18px;
+            
+        }
+        .btn input:hover {
+            background-color: #7baede;
+        }
+        
+
+    </style>
+</head>
+
+<body>
+    <form action="" method="post">
+        <div class="form-page">
+            <div class="box name">
+                <label for="name">Name :</label>
+                <input type="text" name="username" id="name" placeholder="Enter you name" required>
+            </div>
+            <div class="box email">
+                <label for="email">Email :</label>
+                <input type="email" name="email" id="email" placeholder=" ex: Example.@gmail.com" required>
+            </div>
+            <div class="box password">
+                <label for="password">Password :</label>
+                <input type="password" name="password" id="password" placeholder="Enter your password" required>
+            </div>
+            <div class="btn">
+                <input type="submit" name="button" id="btn">
+            </div>
+        </div>
+    </form>
+
+  
+</body>
+
+</html>

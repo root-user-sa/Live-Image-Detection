@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Recognition Result</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #c3ecf4, #f0f8ff);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: #003366;
+            margin-top: 40px;
+            font-size: 42px;
+            text-align: center;
+        }
+
+        .result-box {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            padding: 30px 40px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .result-box h2 {
+            font-size: 26px;
+            color: #004085;
+            text-align: center;
+        }
+
+        .info {
+            font-size: 22px;
+            color: #222;
+            margin: 15px 0;
+        }
+
+        .info b {
+            color: #0056b3;
+        }
+
+        .message {
+            font-size: 20px;
+            color: #b30000;
+            text-align: center;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            font-size: 20px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        a:hover {
+            background-color: #0056b3;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Face Recognition Result</h1>
+
+    <div class="result-box">
+        {% if result['name'] %}
+
+            <h2>✅ Match Found</h2>
+<p class="info"><b>Name:</b> {{ result['name'] }}</p>
+<p class="info"><b>Age:</b> {{ result['age'] }}</p>
+<p class="info"><b>Contact:</b> {{ result['Contact no'] }}</p>
+
+        {% else %}
+            <h2>❌ No Match Found</h2>
+            <p>{{ result}}</p>
+        {% endif %}
+    </div>
+
+    <a href="{{ url_for('home') }}">Back to Home</a>
+
+</body>
+</html>

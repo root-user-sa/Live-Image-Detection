@@ -1,0 +1,235 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %} Home page {% endblock %}</title>
+
+  <!-- Font Awesome for icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+  />
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* Global Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e9f0ff, #ffffff);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar Styling */
+    .navbar {
+      background-color: #1a1a1a;
+      color: #fff;
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .navbar h1 {
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    .navbar-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .navbar button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      font-size: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar button:hover {
+      background-color: #0056b3;
+      transform: translateY(-2px);
+    }
+
+    /* Content Section */
+    .content {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .content h2 {
+      font-size: 28px;
+      color: #222;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    /* Button Grid */
+    .button-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin: 30px 0;
+    }
+
+    .large-btn {
+      background: linear-gradient(135deg, #007bff, #0056b3);
+      color: #fff;
+      border: none;
+      width: 240px;
+      height: 120px;
+      font-size: 20px;
+      font-weight: 500;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .large-btn i {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .large-btn:hover {
+      background: linear-gradient(135deg, #0056b3, #004099);
+      transform: translateY(-5px);
+    }
+
+    .info {
+      margin-top: 20px;
+      max-width: 600px;
+      color: #444;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .info i {
+      color: red;
+    }
+
+    footer {
+      background-color: #1a1a1a;
+      color: #aaa;
+      text-align: center;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .large-btn {
+        width: 200px;
+        height: 100px;
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1><i class="fa-solid fa-face-smile"></i> My DMS App</h1>
+    <div class="navbar-buttons">
+      <button><i class="fa-solid fa-house"></i> Home</button>
+      <button><i class="fa-solid fa-envelope"></i> Contact</button>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    <h2>Welcome to the Smart Search System</h2>
+
+    <div class="button-grid">
+      <!-- Upload Button -->
+      <form method="POST">
+        <button type="submit" class="large-btn">
+          <i class="fa-solid fa-upload"></i>
+          Upload Detail
+        </button>
+      </form>
+
+      <!-- Search Button -->
+       {% block content %}
+      <form action="/run-script" method="POST" enctype="multipart/form-data" id="searchForm">
+  <input type="file" id="imageInput" name="image" accept="image/*" style="display: none;" required />
+  <button type="button" class="large-btn" id="searchBtn">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    Search Person
+  </button>
+</form>
+
+      <form action="/run-live-script" method="POST" enctype="multipart/form-data">
+  <input type="submit" style="display: none;">
+  <button type="submit"  class="large-btn" id="livesearch">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    Live Detection 
+  </button>
+</form>
+      {% endblock %}
+    </div>
+
+    <div class="info">
+      <p>
+        <i>*</i> The search feature works only for details already stored in the database.  
+        Upload information first to enable future searches.
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 My DMS App | Powered by Python Flask
+  </footer>
+  <script>
+  const searchBtn = document.getElementById("searchBtn");
+  const imageInput = document.getElementById("imageInput");
+  const searchForm = document.getElementById("searchForm");
+
+  // When button clicked → open file dialog
+  searchBtn.addEventListener("click", () => {
+    imageInput.click();
+  });
+
+  // When a file is selected → auto-submit form
+  imageInput.addEventListener("change", () => {
+    if (imageInput.files.length > 0) {
+      searchForm.submit();
+    }
+  });
+</script>
+</body>
+</html>
+
+
